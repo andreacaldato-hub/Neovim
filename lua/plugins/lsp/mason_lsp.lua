@@ -19,6 +19,7 @@ return {
 					"clangd", -- C/C++
 					"vhdl_ls", -- VHDL (FPGA / Vivado)
 					"texlab", -- LaTeX
+					"bashls", -- Bash / shell scripts
 				},
 			})
 		end,

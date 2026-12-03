@@ -156,39 +156,6 @@ vim.api.nvim_create_autocmd("BufWritePost", {
 	end,
 })
 
--- ─── Git info in tmux ───────────────────────────────────────────────────────────
--- Runs on BufEnter, so keep it non-blocking: spawning git synchronously here
--- caused a visible hiccup every time you switched buffers.
-local function set_tmux_git_info(value)
-	vim.system({ "tmux", "set-option", "-gq", "@nvim_git_info", value }, nil, function() end)
-end
-
-vim.api.nvim_create_autocmd("BufEnter", {
-	callback = function()
-		local file = vim.fn.expand("%:p")
-		if file == "" or vim.fn.filereadable(file) == 0 then
-			set_tmux_git_info("")
-			return
-		end
-		local file_dir = vim.fn.fnamemodify(file, ":h")
-
-		vim.system({ "git", "-C", file_dir, "rev-parse", "--show-toplevel" }, nil, function(root)
-			if root.code ~= 0 or vim.trim(root.stdout or "") == "" then
-				set_tmux_git_info("")
-				return
-			end
-			vim.system({ "git", "-C", file_dir, "rev-parse", "--abbrev-ref", "HEAD" }, nil, function(branch)
-				if branch.code ~= 0 or vim.trim(branch.stdout or "") == "" then
-					set_tmux_git_info("")
-					return
-				end
-				local repo = vim.fn.fnamemodify(vim.trim(root.stdout), ":t")
-				set_tmux_git_info(string.format(" %s:%s", repo, vim.trim(branch.stdout)))
-			end)
-		end)
-	end,
-})
-
 -- ─── RISCV ──────────────────────────────────────────────────────────────────────
 map("n", "<leader>r", ":silent !riscv64-elf-gcc -nostdlib -nostartfiles -o %:r.elf % && qemu-riscv64 %:r.elf<CR>", opts)
 
@@ -201,11 +168,16 @@ map("n", "<leader>?", function()
 	})
 end, { desc = "Search keymaps" })
 
--- Run the current MATLAB line in a floating toggleterm
+-- Run the current MATLAB line in the matlab.nvim tmux pane
 map("n", "<leader>mR", function()
 	local line = vim.api.nvim_get_current_line()
-	require("toggleterm").exec(line)
-end, { desc = "Run MATLAB line in float" })
+	local ok, matlab_tmux = pcall(require, "matlab.tmux")
+	if ok then
+		matlab_tmux.run(line, true, true)
+	else
+		vim.notify("matlab.nvim non caricato (apri un file .m prima)", vim.log.levels.WARN)
+	end
+end, { desc = "Run MATLAB line" })
 
 -- Compile and run the current C file with raylib
 map("n", "<leader>cC", function()

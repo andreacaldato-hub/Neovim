@@ -11,7 +11,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		local client = vim.lsp.get_client_by_id(event.data.client_id)
 
 		-- The lua_ls semantic tokens clash with Treesitter highlights on Lua files
-		if client.name == "lua_ls" then
+		if client and client.name == "lua_ls" then
 			client.server_capabilities.semanticTokensProvider = nil
 		end
 	end,
@@ -42,13 +42,5 @@ vim.api.nvim_create_autocmd("BufNewFile", {
 			-- 4. Posiziona il cursore all'interno della classe
 			vim.api.nvim_win_set_cursor(0, { 4, 4 })
 		end
-	end,
-})
-
-vim.api.nvim_create_autocmd({ "VimEnter", "DirChanged" }, {
-	pattern = "*",
-	callback = function()
-		-- Non-blocking: keeps `:cd` snappy instead of waiting on a subprocess.
-		vim.system({ "tmux", "chdir", vim.fn.getcwd() }, nil, function() end)
 	end,
 })

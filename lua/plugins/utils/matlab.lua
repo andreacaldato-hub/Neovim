@@ -15,7 +15,7 @@ return {
 				environment = {
 					QT_QPA_PLATFORM = "xcb",
 				},
-				debug = true,
+				debug = false,
 			})
 		end,
 	},

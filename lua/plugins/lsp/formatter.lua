@@ -10,8 +10,7 @@ return {
 				c = { "clang_format" }, -- C formatter
 				cpp = { "clang_format" }, -- C++ formatter
 				python = { "black" }, -- python formatter
-				sh = { "shfmt" }, -- covers .zshrc, .bashrc, shell scripts
-				zsh = { "shfmt" }, -- explicit zsh
+				sh = { "shfmt" }, -- shell scripts (sh/bash; shfmt does not support zsh syntax)
 				java = { "google-java-format" }, -- Java formatter
 			},
 

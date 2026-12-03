@@ -9,6 +9,3 @@ require("config.highlights")
 
 -- Plugin manager bootstrap and plugin loading (lazy.nvim)
 require("config.lazy")
-
--- LuaSnip LaTeX snippets
-require("plugins.latex.snippets")

@@ -19,7 +19,7 @@ return {
 		bigfile = { enabled = true },
 		dashboard = { enabled = false },
 		explorer = { enabled = true },
-		indent = { enabled = true },
+		indent = { enabled = false }, -- handled by indent-blankline.nvim (lua/plugins/ui/indent.lua)
 		input = { enabled = true },
 		notifier = {
 			enabled = true,
@@ -406,22 +406,6 @@ return {
 				Snacks.terminal()
 			end,
 			desc = "which_key_ignore",
-		},
-		{
-			"]]",
-			function()
-				Snacks.words.jump(vim.v.count1)
-			end,
-			desc = "Next Reference",
-			mode = { "n", "t" },
-		},
-		{
-			"[[",
-			function()
-				Snacks.words.jump(-vim.v.count1)
-			end,
-			desc = "Prev Reference",
-			mode = { "n", "t" },
 		},
 		{
 			"<leader>N",

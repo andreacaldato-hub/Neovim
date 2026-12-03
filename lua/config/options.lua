@@ -54,6 +54,7 @@ vim.opt.wildignore:append({ "*/node_modules/*" })
 vim.opt.hlsearch = true
 vim.opt.incsearch = true
 vim.opt.ignorecase = true
+vim.opt.smartcase = true
 
 -- ─── Timing ───────────────────────────────────────────────────────────────────
 vim.opt.updatetime = 50
