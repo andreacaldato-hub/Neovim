@@ -2,12 +2,32 @@ return {
 	"lukas-reineke/indent-blankline.nvim",
 	main = "ibl",
 	opts = {
-		indent = { char = "│" }, -- Vertical indent lines
-		-- indent = { char = "-" },          -- Vertical indent lines
-		whitespace = {
-			highlight = { "Whitespace" }, -- Enable whitespace visibility
-			remove_blankline_trail = true, -- Show spaces at line end
+		indent = {
+			char = "▏",
+			tab_char = "▏",
+			highlight = "IblIndent",
 		},
-		scope = { enabled = true }, -- Scope highlighting
+		whitespace = {
+			remove_blankline_trail = true,
+		},
+		scope = {
+			enabled = true,
+			char = "▏",
+			show_start = false,
+			show_end = false,
+			highlight = "IblScope",
+		},
+		exclude = {
+			filetypes = {
+				"help",
+				"lazy",
+				"mason",
+				"snacks_dashboard",
+				"snacks_notif",
+				"snacks_terminal",
+				"snacks_win",
+				"NeogitStatus",
+			},
+		},
 	},
 }

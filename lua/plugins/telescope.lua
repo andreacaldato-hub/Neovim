@@ -19,56 +19,61 @@ return {
 			local builtin = require("telescope.builtin")
 			local home = vim.fn.expand("~")
 
-			require("telescope").setup({
+			telescope.setup({
 				defaults = {
 					hidden = true,
+					sorting_strategy = "ascending",
 					layout_strategy = "flex",
-					layout_config = { horizontal = { preview_width = 0.6 } },
-
-					-- vertical red bar
-					selection_caret = "▌ ", -- the FZF-style bar
-					entry_prefix = " ", -- space before items
+					layout_config = {
+						width = 0.78,
+						height = 0.68,
+						horizontal = {
+							prompt_position = "top",
+							preview_width = 0.48,
+						},
+						vertical = {
+							prompt_position = "top",
+							mirror = true,
+							preview_height = 0.48,
+						},
+						flex = {
+							flip_columns = 115,
+						},
+					},
+					borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
+					prompt_prefix = "   ",
+					selection_caret = "  ",
+					entry_prefix = "  ",
+					multi_icon = " ● ",
+					path_display = { "truncate" },
+					results_title = false,
+					winblend = 0,
 					buffer_previewer_maker = require("telescope.previewers").buffer_previewer_maker,
 				},
 			})
 
 			telescope.load_extension("fzf")
 
-			local function set_telescope_hl()
-				vim.api.nvim_set_hl(0, "TelescopeNormal", { fg = "#abb2bf", bg = "NONE" })
-				vim.api.nvim_set_hl(0, "TelescopeBorder", { fg = "#3D3D3D" })
-				vim.api.nvim_set_hl(0, "TelescopeResultsLine", { bold = true })
-				vim.api.nvim_set_hl(0, "TelescopeSelection", { bg = "#2a2a37", fg = "NONE", bold = true })
-				vim.api.nvim_set_hl(0, "TelescopePromptBorder", { fg = "#3D3D3D" })
-				vim.api.nvim_set_hl(0, "TelescopeResultsBorder", { fg = "#3D3D3D" })
-				vim.api.nvim_set_hl(0, "TelescopePreviewBorder", { fg = "#3D3D3D" })
-				vim.api.nvim_set_hl(0, "TelescopeSelectionCaret", {
-					fg = "#d7005f",
-					bg = "NONE",
-					bold = true,
-				})
-				vim.api.nvim_set_hl(0, "TelescopeMatching", { fg = "#e5c07b", bold = false })
-			end
-
-			vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {
-				callback = set_telescope_hl,
-			})
-			set_telescope_hl()
-
 			-- === Keymaps ===
 			vim.keymap.set("n", "<leader>ff", function()
 				builtin.find_files({
+					prompt_title = "  Files ",
 					cwd = vim.fn.getcwd(),
-					hidden = true, -- show dotfiles
-					file_ignore_patterns = { "^%.git/" }, -- ignore .git folder
+					hidden = true,
+					file_ignore_patterns = { "^%.git/" },
 				})
 			end, { desc = "Find files (cwd)", silent = true })
+
 			vim.keymap.set("n", "<leader>fn", function()
-				builtin.find_files({ cwd = home .. "/dotfiles/.config/nvim" })
+				builtin.find_files({
+					prompt_title = "  Neovim Config ",
+					cwd = home .. "/dotfiles/.config/nvim",
+				})
 			end, { desc = "Find nvim config" })
 
 			vim.keymap.set("n", "<leader>fc", function()
-				require("telescope.builtin").find_files({
+				builtin.find_files({
+					prompt_title = "  Dotfiles ",
 					cwd = home .. "/dotfiles",
 					hidden = true,
 					follow = false,
@@ -77,10 +82,21 @@ return {
 			end, { desc = "Find dotfiles" })
 
 			vim.keymap.set("n", "<leader>fF", function()
-				builtin.find_files({ cwd = home, hidden = true, file_ignore_patterns = { "^%.git/" } })
+				builtin.find_files({
+					prompt_title = "  Home ",
+					cwd = home,
+					hidden = true,
+					file_ignore_patterns = { "^%.git/" },
+				})
 			end, { desc = "Find home files" })
 
-			vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
+			vim.keymap.set("n", "<leader>fb", function()
+				builtin.buffers({
+					prompt_title = " 󰈙 Buffers ",
+					sort_mru = true,
+					ignore_current_buffer = true,
+				})
+			end, { desc = "Buffers" })
 		end,
 	},
 }

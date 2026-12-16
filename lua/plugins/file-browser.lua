@@ -34,8 +34,9 @@ return {
 			end
 			local cwd = vim.fn.fnamemodify(path, ":h")
 			telescope.extensions.file_browser.file_browser({
+				prompt_title = "  Browser ",
 				cwd = cwd,
-				layout_config = { horizontal = { preview_width = 0.5 } },
+				layout_config = { horizontal = { prompt_position = "top", preview_width = 0.48 } },
 				initial_mode = "normal",
 			})
 		end)

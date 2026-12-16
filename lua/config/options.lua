@@ -29,7 +29,20 @@ vim.opt.breakindent = true
 vim.opt.splitbelow = true
 vim.opt.splitright = true
 vim.opt.splitkeep = "cursor"
-vim.opt.fillchars = { eob = " " }
+vim.opt.winborder = "rounded"
+vim.opt.pumblend = 0
+vim.opt.fillchars = {
+	eob = " ",
+	vert = "│",
+	horiz = "─",
+	horizup = "┴",
+	horizdown = "┬",
+	vertleft = "┤",
+	vertright = "├",
+	verthoriz = "┼",
+	fold = " ",
+	diff = "╱",
+}
 
 -- Reference highlighting (line background removed, see below)
 vim.opt.mouse = ""
@@ -85,11 +98,9 @@ end, {})
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
 		vim.highlight.on_yank({
-			higroup = "Visual", -- reuse the visual selection color
+			higroup = "YankHighlight", -- Noctalia secondary accent pill
 			timeout = 150,
 			priority = 250, -- higher than colorizer's default (100)
 		})
 	end,
 })
--- Search / incremental search styling
-vim.api.nvim_set_hl(0, "IncSearch", { bg = "#ffb454", fg = "#0a0e14" })

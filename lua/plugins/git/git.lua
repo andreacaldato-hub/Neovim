@@ -121,19 +121,19 @@ return {
 		config = function()
 			require("gitsigns").setup({
 				signs = {
-					add = { text = "+" },
-					change = { text = "|" },
-					delete = { text = "_" },
+					add = { text = "▎" },
+					change = { text = "▎" },
+					delete = { text = "▁" },
 					topdelete = { text = "‾" },
-					changedelete = { text = "~" },
+					changedelete = { text = "▎" },
 					untracked = { text = "┆" },
 				},
 				signs_staged = {
-					add = { text = "+" },
-					change = { text = "|" },
-					delete = { text = "_" },
+					add = { text = "▎" },
+					change = { text = "▎" },
+					delete = { text = "▁" },
 					topdelete = { text = "‾" },
-					changedelete = { text = "~" },
+					changedelete = { text = "▎" },
 					untracked = { text = "┆" },
 				},
 				signs_staged_enable = true,
@@ -149,6 +149,7 @@ return {
 				update_debounce = 100,
 				max_file_length = 40000,
 				preview_config = {
+					border = "rounded",
 					style = "minimal",
 					relative = "cursor",
 					row = 0,

@@ -20,20 +20,64 @@ return {
 		dashboard = { enabled = false },
 		explorer = { enabled = true },
 		indent = { enabled = false }, -- handled by indent-blankline.nvim (lua/plugins/ui/indent.lua)
-		input = { enabled = true },
+		input = {
+			enabled = true,
+			icon = "  ",
+		},
 		notifier = {
 			enabled = true,
 			timeout = 3000,
+			style = "compact",
+			top_down = true,
+			margin = { top = 1, right = 1, bottom = 0 },
+			icons = {
+				error = "󰅚 ",
+				warn = "󰀪 ",
+				info = "● ",
+				debug = " ",
+				trace = " ",
+			},
 		},
-		picker = { enabled = true },
+		picker = {
+			enabled = true,
+			prompt = "   ",
+			layout = {
+				preset = "default",
+				layout = {
+					backdrop = false,
+				},
+			},
+			icons = {
+				ui = {
+					selected = "● ",
+					unselected = "  ",
+				},
+			},
+		},
 		quickfile = { enabled = true },
 		scope = { enabled = true },
 		scroll = { enabled = false },
-		statuscolumn = { enabled = true },
+		statuscolumn = {
+			enabled = true,
+			left = { "mark", "sign" },
+			right = { "fold", "git" },
+			folds = {
+				open = true,
+				git_hl = true,
+			},
+		},
 		words = { enabled = false },
 		styles = {
 			notification = {
-				{ wrap = true }, -- wrap notification text
+				border = "rounded",
+				wo = { wrap = true },
+			},
+			input = {
+				border = "rounded",
+				backdrop = false,
+			},
+			zen = {
+				backdrop = { transparent = true, blend = 20 },
 			},
 		},
 	},

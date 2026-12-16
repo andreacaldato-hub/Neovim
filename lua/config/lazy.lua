@@ -30,6 +30,10 @@ require("config.autocmds")
 -- ─── Setup lazy.nvim ──────────────────────────────────────────────────────────
 require("lazy").setup({
 	change_detection = { notify = true },
+	ui = {
+		border = "rounded",
+		backdrop = 100,
+	},
 	spec = {
 		-- Import plugin groups (each folder is loaded automatically)
 		{ import = "plugins" },

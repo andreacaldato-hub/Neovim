@@ -41,11 +41,28 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- ─── Diagnostic display ────────────────────────────────────────────────────────
 vim.diagnostic.config({
-	virtual_text = true,
-	signs = true,
+	virtual_text = {
+		spacing = 3,
+		prefix = "●",
+		source = "if_many",
+	},
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = "󰅚",
+			[vim.diagnostic.severity.WARN] = "󰀪",
+			[vim.diagnostic.severity.INFO] = "󰋽",
+			[vim.diagnostic.severity.HINT] = "󰌶",
+		},
+	},
 	underline = true,
+	severity_sort = true,
 	update_in_insert = false,
-	float = { border = "rounded" }, -- rounded border on diagnostic floating windows
+	float = {
+		border = "rounded",
+		source = "if_many",
+		header = "",
+		prefix = " ● ",
+	},
 })
 
 -- ─── Rounded borders per-call ─────────────────────────────────────────────────
@@ -77,6 +94,63 @@ vim.lsp.config("vhdl_ls", {
 vim.lsp.config("pyright", {
 	cmd = { "pyright-langserver", "--stdio" },
 	filetypes = { "python" },
+	root_markers = {
+		"pyrightconfig.json",
+		"pyproject.toml",
+		"setup.py",
+		"setup.cfg",
+		"requirements.txt",
+		"Pipfile",
+		"mise.toml",
+		".mise.toml",
+		".git",
+	},
+	settings = {
+		python = {
+			analysis = {
+				autoSearchPaths = true,
+				useLibraryCodeForTypes = true,
+				diagnosticMode = "openFilesOnly",
+			},
+		},
+	},
+	before_init = function(_, config)
+		local root = config.root_dir
+		local python_path = nil
+
+		if root then
+			for _, venv in ipairs({ ".venv", "venv" }) do
+				local candidate = root .. "/" .. venv .. "/bin/python"
+				if vim.fn.executable(candidate) == 1 then
+					python_path = candidate
+					break
+				end
+			end
+		end
+
+		if not python_path and vim.env.VIRTUAL_ENV then
+			local candidate = vim.env.VIRTUAL_ENV .. "/bin/python"
+			if vim.fn.executable(candidate) == 1 then
+				python_path = candidate
+			end
+		end
+
+		if not python_path and root and vim.fn.executable("mise") == 1 then
+			local res = vim.system({ "mise", "-C", root, "which", "python" }, { text = true }):wait()
+			if res.code == 0 and res.stdout then
+				local candidate = vim.trim(res.stdout)
+				if candidate ~= "" and vim.fn.executable(candidate) == 1 then
+					python_path = candidate
+				end
+			end
+		end
+
+		if python_path then
+			config.settings = vim.tbl_deep_extend("force", config.settings or {}, {
+				python = { pythonPath = python_path },
+			})
+		end
+	end,
 })
 
 vim.lsp.config("bashls", {

@@ -24,13 +24,24 @@ return {
 			},
 			menu = {
 				border = "rounded",
+				scrollbar = false,
 				winhighlight = "Normal:BlinkCmpMenu,FloatBorder:BlinkCmpMenuBorder,CursorLine:BlinkCmpMenuSelection,Search:None",
+				draw = {
+					gap = 1,
+					padding = { 1, 1 },
+					columns = {
+						{ "kind_icon" },
+						{ "label", "label_description", gap = 1 },
+						{ "kind" },
+					},
+				},
 			},
 			documentation = {
 				auto_show = true,
 				auto_show_delay_ms = 100,
 				window = {
 					border = "rounded",
+					scrollbar = false,
 					winhighlight = "Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder",
 				},
 			},
@@ -48,19 +59,4 @@ return {
 			nerd_font_variant = "mono",
 		},
 	},
-
-	config = function(_, opts)
-		require("blink.cmp").setup(opts)
-
-		vim.api.nvim_set_hl(0, "BlinkCmpMenu", { bg = "NONE", fg = "#b0b0b0" }) -- menu background and text
-		vim.api.nvim_set_hl(0, "BlinkCmpMenuSelection", { bg = "#2a2a37", fg = "NONE", bold = true }) -- selected item
-		vim.api.nvim_set_hl(0, "BlinkCmpMenuBorder", { fg = "#2a2a2a" }) -- menu border
-		vim.api.nvim_set_hl(0, "BlinkCmpLabel", { fg = "NONE", bg = "NONE" }) -- completion item text
-		vim.api.nvim_set_hl(0, "BlinkCmpLabelDescription", { fg = "#50585d", bg = "NONE" }) -- item description text
-		vim.api.nvim_set_hl(0, "BlinkCmpDoc", { fg = "#b0b0b0", bg = "NONE" }) -- docs window text
-		vim.api.nvim_set_hl(0, "BlinkCmpDocBorder", { fg = "#2a2a2a" }) -- docs border
-		vim.api.nvim_set_hl(0, "CursorLine", { bg = "NONE" }) -- don't highlight cursor line globally
-		vim.api.nvim_set_hl(0, "BlinkCmpLabelMatch", { fg = "#e5c07b", bg = "NONE", bold = true, nocombine = true }) -- matched chars in label
-		vim.api.nvim_set_hl(0, "BlinkCmpLabelMatchDescription", { fg = "NONE", bg = "NONE", bold = false }) -- matched chars in description
-	end,
 }

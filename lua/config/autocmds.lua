@@ -1,10 +1,4 @@
--- ─── Autocmds & custom highlight groups ───────────────────────────────────────
--- Default LazyVim autocmds are already set; this file adds extra ones.
--- See: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
-
--- Highlight the @operator group with a distinct red
-vim.api.nvim_set_hl(0, "@operator", { fg = "#F14C4C" })
-
+-- ─── Autocmds ─────────────────────────────────────────────────────────────────
 -- Generic LspAttach handler: disable semantic tokens for the Lua LSP
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(event)
