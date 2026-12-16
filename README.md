@@ -1,71 +1,75 @@
 # Neovim
 
-Configurazione modulare di **Neovim** in Lua gestita con **lazy.nvim**, LSP
-nativo + **Mason**, completamento con **blink.cmp**, formattazione con
-**conform.nvim**, integrazione Git con **Neogit** e sincronizzazione live dei
-colori dell'interfaccia con la palette di **Noctalia** (mantenendo **OneDark
-Pro** per il syntax highlighting del codice).
+My Lua **Neovim** config built around **lazy.nvim**, native LSP + **Mason**,
+**blink.cmp** for completion, **conform.nvim** for formatting, and **Neogit**
+for Git.
 
-## Struttura
+Code syntax highlighting uses **OneDark Pro**, while UI chrome (borders,
+pickers, completion menu, cmdline, pills) reads the live **Noctalia** wallpaper
+palette and tmux accent overrides so the editor blends right into the rest of
+my desktop.
+
+## Structure
 
 ```
 nvim/
-├── init.lua                         # entrypoint: carica config.lsp, config.highlights e config.lazy
-├── lazy-lock.json                   # versioni bloccate dei plugin (lazy.nvim)
-├── .luarc.json                      # configurazione lua_ls per lo sviluppo della config
+├── init.lua                         # entry point: loads LSP, highlights, and lazy.nvim
+├── lazy-lock.json                   # pinned plugin versions
+├── .luarc.json                      # lua_ls workspace config for editing these files
 └── lua/
     ├── config/
-    │   ├── lazy.lua                 # bootstrap lazy.nvim, leader keys (<Space>, \) e import moduli
-    │   ├── options.lua              # opzioni editor, indentazione, ricerca, VimTeX
-    │   ├── keymaps.lua              # keymap globali
-    │   ├── autocmds.lua             # autocomandi (es. boilerplate package Java automatico)
-    │   ├── lsp.lua                  # configurazione server LSP (lua_ls, pyright+mise, clangd, luau_lsp, bashls, texlab, vhdl_ls)
-    │   ├── highlights.lua           # override highlight groups custom
-    │   └── noctalia.lua             # sincronizza UI chrome (bordi, picker, menu) con palette Noctalia + tmux
+    │   ├── lazy.lua                 # lazy.nvim bootstrap, leaders (<Space>, \) & module imports
+    │   ├── options.lua              # editor options, indentation, search, VimTeX settings
+    │   ├── keymaps.lua              # global keybindings
+    │   ├── autocmds.lua             # autocmds (e.g. automatic Java package boilerplate)
+    │   ├── lsp.lua                  # LSP server configs (lua_ls, pyright+mise, clangd, luau_lsp, bashls, texlab, vhdl_ls)
+    │   ├── highlights.lua           # custom highlight overrides
+    │   └── noctalia.lua             # live Noctalia palette + tmux accent sync for UI chrome
     └── plugins/
-        ├── colorscheme.lua          # OneDark Pro (syntax highlighting)
-        ├── telescope.lua            # fuzzy finder Telescope
-        ├── file-browser.lua         # telescope-file-browser
+        ├── colorscheme.lua          # OneDark Pro (code syntax highlighting)
+        ├── telescope.lua            # Telescope fuzzy finder
+        ├── file-browser.lua         # telescope-file-browser extension
         ├── git/
         │   └── git.lua              # Neogit (<leader>gg) + Diffview
         ├── latex/
         │   ├── plugins/             # VimTeX (latexmk + lualatex + zathura)
-        │   └── snippets.lua         # snippet LaTeX personalizzati per LuaSnip
+        │   └── snippets.lua         # custom LaTeX snippets for LuaSnip
         ├── lsp/
-        │   ├── mason_lsp.lua        # Mason + mason-lspconfig (auto-install server LSP)
-        │   ├── mason_tools.lua      # mason-tool-installer (stylua, clang-format, black, shfmt, google-java-format)
-        │   ├── blink.lua            # completamento automatico blink.cmp
-        │   ├── formatter.lua        # conform.nvim (formattazione per linguaggio)
-        │   └── java/                # nvim-java + jdtls (caricato su filetype java)
+        │   ├── mason_lsp.lua        # Mason + mason-lspconfig (auto-installs LSP servers)
+        │   ├── mason_tools.lua      # mason-tool-installer (formatters & CLI tools)
+        │   ├── blink.lua            # blink.cmp autocompletion
+        │   ├── formatter.lua        # conform.nvim formatting rules
+        │   └── java/                # nvim-java + jdtls (lazy-loaded on Java files)
         ├── ui/
-        │   ├── treesitter.lua       # nvim-treesitter (syntax & parser)
-        │   ├── incline.lua          # status pill flottante per finestra
-        │   ├── indent.lua           # guide di indentazione
-        │   └── colorizer.lua        # anteprima inline codici colore
+        │   ├── treesitter.lua       # nvim-treesitter parsers & highlighting
+        │   ├── incline.lua          # floating filename/status pill per window
+        │   ├── indent.lua           # indent guides
+        │   └── colorizer.lua        # inline hex/color previews
         └── utils/
-            ├── lua-snip.lua         # motore snippet LuaSnip (+ jsregexp)
-            ├── autopairs.lua        # chiusura automatica parentesi/virgolette
-            ├── comment.lua          # commenti intelligenti + ts-context-commentstring
-            ├── flash.lua            # navigazione rapida nel buffer
-            ├── harpoon.lua          # bookmark rapidi tra file
-            ├── tmux-navigator.lua   # navigazione fluida tra split Neovim e pannelli Tmux
-            ├── noice.lua            # UI moderna per cmdline, messaggi e notifiche
-            ├── snacks.lua           # utility UI Snacks
-            ├── mini.lua             # moduli mini.nvim
-            ├── mdviewer.lua         # anteprima Markdown
-            ├── matlab.lua           # supporto MATLAB
-            ├── treesj.lua           # split/join blocchi codice via Treesitter
-            └── profiler.lua         # profilazione avvio/plugin
+            ├── lua-snip.lua         # LuaSnip snippet engine (with jsregexp)
+            ├── autopairs.lua        # auto-closing brackets & quotes
+            ├── comment.lua          # smart commenting + ts-context-commentstring
+            ├── flash.lua            # fast jump/motion navigation
+            ├── harpoon.lua          # quick file bookmarks
+            ├── tmux-navigator.lua   # seamless navigation across Neovim splits & Tmux panes
+            ├── noice.lua            # modernized cmdline, messages & notifications
+            ├── snacks.lua           # Snacks UI utilities
+            ├── mini.lua             # mini.nvim modules
+            ├── mdviewer.lua         # Markdown preview
+            ├── matlab.lua           # MATLAB support
+            ├── treesj.lua           # split/join code blocks via Treesitter
+            └── profiler.lua         # startup & plugin profiling
 ```
 
-## LSP & Formatter gestiti automaticamente
+## LSPs & Formatters
 
-- **LSP (Mason + config nativa)**: `lua_ls`, `pyright` (con rilevamento automatico di `.venv` / `mise`), `clangd`, `luau_lsp`, `bashls`, `texlab`, `vhdl_ls`, `jdtls` (`nvim-java`).
-- **Formatter (`conform.nvim`)**: `stylua` (Lua), `clang-format` (C/C++), `black` (Python), `shfmt` (Bash/Shell), `google-java-format` (Java).
+Installed automatically by Mason on first run:
+- **LSP servers**: `lua_ls`, `pyright` (auto-detects `.venv` and `mise` Python), `clangd`, `luau_lsp`, `bashls`, `texlab`, `vhdl_ls`, and `jdtls` (via `nvim-java`).
+- **Formatters (`conform.nvim`)**: `stylua` (Lua), `clang-format` (C/C++), `black` (Python), `shfmt` (Shell), `google-java-format` (Java).
 
-## Dipendenze di sistema
+## System Dependencies
 
-Su CachyOS / Arch Linux sono già incluse in `~/dotfiles/system/pkglist-core-deps.txt`:
+On Arch / CachyOS (already covered by `~/dotfiles/system/pkglist-core-deps.txt`):
 
 ```bash
 sudo pacman -S --needed neovim git base-devel clang cmake gcc go jdk-openjdk \
@@ -73,7 +77,7 @@ sudo pacman -S --needed neovim git base-devel clang cmake gcc go jdk-openjdk \
   unzip wget curl mise
 ```
 
-*(Opzionale per LaTeX con VimTeX: `texlive-basic`, `texlive-binextra`, `zathura`, `zathura-pdf-mupdf`.)*
+*(Optional for LaTeX / VimTeX: `texlive-basic`, `texlive-binextra`, `zathura`, `zathura-pdf-mupdf`.)*
 
 ## Setup
 
@@ -84,13 +88,13 @@ git clone git@github.com:andreacaldato-hub/Neovim.git ~/.config/nvim
 nvim
 ```
 
-Oppure tramite la repo principale [`dotfiles`](https://github.com/andreacaldato-hub/dotfiles) (consigliato):
+Or as part of my main [`dotfiles`](https://github.com/andreacaldato-hub/dotfiles) repo:
 
 ```bash
 ~/dotfiles/install.sh
 ```
 
-Al primo avvio di `nvim`:
-1. **lazy.nvim** si installa da solo e scarica tutti i plugin bloccati in `lazy-lock.json`.
-2. **Mason** installa automaticamente LSP e formatter configurati.
-3. I colori della UI si adattano automaticamente alla palette attiva di Noctalia (con fallback integrato se Noctalia non è presente).
+On first launch:
+1. **lazy.nvim** bootstraps itself and installs every plugin locked in `lazy-lock.json`.
+2. **Mason** pulls the configured LSPs and formatters.
+3. UI chrome picks up the active Noctalia palette automatically (and falls back cleanly if Noctalia isn't installed).
