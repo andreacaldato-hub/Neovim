@@ -97,7 +97,7 @@ end, {})
 -- Flash the visual selection on yank so it's easy to see what was copied
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank({
+		vim.hl.hl_op({
 			higroup = "YankHighlight", -- Noctalia secondary accent pill
 			timeout = 150,
 			priority = 250, -- higher than colorizer's default (100)
