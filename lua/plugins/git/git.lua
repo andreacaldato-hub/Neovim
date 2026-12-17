@@ -201,7 +201,8 @@ return {
 					map("n", "<leader>gX", gitsigns.reset_buffer)
 
 					-- Preview the hunk diff inline below the current line
-					map("n", "<leader>ph", gitsigns.preview_hunk_inline)
+					-- (uses <leader>gv instead of <leader>ph so it doesn't block <leader>p when timeout=false)
+					map("n", "<leader>gv", gitsigns.preview_hunk_inline)
 
 					-- Diff the current file against the index (staged version)
 					map("n", "<leader>gd", gitsigns.diffthis)

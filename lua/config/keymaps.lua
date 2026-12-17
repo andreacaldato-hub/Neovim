@@ -16,23 +16,84 @@ map({ "n", "v" }, "x", '"_x')
 map({ "n", "v" }, "X", '"_X')
 
 -- ─── Paste ───────────────────────────────────────────────────────────────────────
--- Normal mode: always paste from system clipboard
--- map("n", "p", '"+p', opts)
--- map("n", "P", '"+P', opts)
--- map("x", "dp", '"_dP', { desc = "Delete and paste" })
-vim.keymap.set({ "n", "v" }, "<leader>p", [["_dP]])
-
--- Visual mode: replace selection with clipboard, force linewise, no yank
-map("x", "p", function()
-	local text = vim.fn.getreg("+")
-	local lines = vim.split(text, "\n")
-	-- remove trailing empty line if present
-	if lines[#lines] == "" then
-		table.remove(lines)
+-- Extract lines from a register for inline (characterwise) pasting:
+-- strips any trailing newline (e.g. from yy / V / v$ / external copy) and, for
+-- a single line yanked linewise, trims outer indentation so pasting inside ""
+-- lands cleanly inside the quotes instead of on a new line.
+local function get_inline_lines(reg)
+	local regtype = vim.fn.getregtype(reg)
+	local lines = vim.fn.getreg(reg, 1, true)
+	if #lines == 0 then
+		return nil
 	end
-	vim.cmd('normal! "_d')
-	vim.api.nvim_put(lines, "l", false, true)
-end)
+	if regtype == "V" or (#lines > 1 and lines[#lines] == "") then
+		if lines[#lines] == "" then
+			table.remove(lines)
+		end
+		if regtype == "V" and #lines == 1 then
+			lines[1] = vim.trim(lines[1])
+		end
+	end
+	if #lines == 0 then
+		return nil
+	end
+	return lines
+end
+
+-- Normal mode: <leader>p / <leader>P always paste inline (characterwise),
+-- even if the yanked text was linewise (yy / V) or ended with a newline (v$).
+-- Regular p / P keep native Vim behavior (e.g. yy -> p pastes a new line).
+local function paste_inline(after)
+	local reg = vim.v.register ~= "" and vim.v.register or "+"
+	local lines = get_inline_lines(reg)
+	if not lines then
+		return
+	end
+	vim.api.nvim_put(lines, "c", after, true)
+end
+
+map("n", "<leader>p", function()
+	paste_inline(true)
+end, { desc = "Paste inline after cursor" })
+
+map("n", "<leader>P", function()
+	paste_inline(false)
+end, { desc = "Paste inline before cursor" })
+
+-- Visual mode: replace selection without overwriting the clipboard.
+-- Respects the active visual mode:
+--   - v (charwise, e.g. vi"): pastes inline (strips linewise newline/indent)
+--   - V (linewise) / <C-v> (blockwise): native P (preserves register)
+local function visual_paste()
+	local mode = vim.fn.mode()
+	local reg = vim.v.register ~= "" and vim.v.register or "+"
+	if mode ~= "v" then
+		vim.cmd('normal! "' .. reg .. "P")
+		return
+	end
+
+	local regtype = vim.fn.getregtype(reg)
+	local raw = vim.fn.getreg(reg, 1, true)
+	local needs_inline = regtype == "V" or (#raw > 1 and raw[#raw] == "")
+	if not needs_inline then
+		vim.cmd('normal! "' .. reg .. "P")
+		return
+	end
+
+	local lines = get_inline_lines(reg)
+	if not lines then
+		return
+	end
+	-- Use a temporary named register so the system clipboard (+) is never touched
+	local tmp = (reg == "z") and "y" or "z"
+	local saved = vim.fn.getreginfo(tmp)
+	vim.fn.setreg(tmp, lines, "c")
+	vim.cmd('normal! "' .. tmp .. "P")
+	vim.fn.setreg(tmp, saved)
+end
+
+map("x", "p", visual_paste, { desc = "Paste without yanking (inline in charwise visual)" })
+map("x", "<leader>p", visual_paste, { desc = "Paste without yanking (inline in charwise visual)" })
 
 -- ─── Misc ───────────────────────────────────────────────────────────────────────
 map("n", "J", "mzJ`z") -- join line, keep cursor position
